@@ -1,0 +1,8 @@
+The Hotel Booking Demand dataset from Kaggle, have approximately 119,000 booking records, was used. The target variable was is_canceled, which means whether a reservation was cancelled.
+The dataset underwent preprocessing to improve data quality and model performance. Missing numerical values were handled using median imputation, while categorical variables were converted into numerical representations using StringIndexer and OneHotEncoder. VectorAssembler combined the processed features into a single feature vector, and StandardScaler was applied for feature scaling. The dataset was divided into training and testing subsets using an 80:20 random split with seed 42.
+
+A Random Forest Classifier was implemented using Spark MLlib with 50 decision trees and a maximum depth of 10. The baseline model achieved an accuracy of 79.02%, an F1-score of 76.63%, and a ROC-AUC score of 91.62%. The model required approximately 98.95 seconds for training.
+The confusion matrix showed 14,874 true negatives, 130 false positives, 4,889 false negatives, and 4,027 true positives. It says that the model was effective at identifying non-cancelled bookings but still missed a considerable number of actual cancellations.
+
+Hyperparameter tuning was performed using Spark's TrainValidationSplit. Four configurations were evaluated by varying the number of trees (30 and 50) and maximum tree depth (5 and 10). ROC-AUC was used as the selection metric.
+The best configuration was Number of trees: 50, Max depth: 10. Its ROC-AUC was 0.9092 compared with the baseline score of 0.9162. This comparison helped evaluate the influence of model complexity on predictive performance.
